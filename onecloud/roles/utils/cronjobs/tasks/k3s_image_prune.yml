@@ -1,8 +1,23 @@
-- name: Ensure a job that runs daily Remove unused dangling k3s container images
+- name: Ensure /opt/yunion/scripts path exists
+  file:
+    path: /opt/yunion/scripts
+    state: directory
+  become: true
+
+- name: Install k3s image prune script
+  copy:
+    src: k3s_image_prune.sh
+    dest: /opt/yunion/scripts/k3s_image_prune.sh
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Ensure a job that runs daily Remove unused k3s container images
   cron:
     name: "Remove unused dangling k3s container images"
     special_time: daily
     user: root
-    job: "k3s crictl rmi --prune"
+    job: "/opt/yunion/scripts/k3s_image_prune.sh"
     cron_file: yunion_k3s_image_prune
   become: true
