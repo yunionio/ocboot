@@ -1,12 +1,12 @@
 ---
-- name: Ensure a job that runs daily
-  include_tasks: "{{ k8s_or_k3s | default('k8s') }}_image_prune.yml"
-
 - name: ensure /opt/yunion/scripts path exists
   file:
     path: /opt/yunion/scripts
     state: directory
   become: true
+
+- name: Ensure a job that runs daily
+  include_tasks: "{{ k8s_or_k3s | default('k8s') }}_image_prune.yml"
 
 - name: enable auto backup
   include_role:
