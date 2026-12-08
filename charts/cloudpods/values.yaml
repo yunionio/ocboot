@@ -131,21 +131,34 @@ cluster:
       nodePort: 30997
   # glance image component spec
   glance:
+    # set true to skip the image service and its PVC, e.g. for CMP only
+    disable: false
     service:
       nodePort: 30292
     requests:
       storage: 100G
   # influxdb component spec
   influxdb:
+    # set true when metrics go to VictoriaMetrics or an external TSDB
+    disable: false
     service:
       nodePort: 30086
     requests:
       storage: 100G
   victoriaMetrics:
+    # set true to use a TSDB outside the cluster instead (register its
+    # endpoint in keystone as service "victoria-metrics")
+    disable: false
     service:
       nodePort: 30428
     requests:
       storage: 100G
+  # esxiagent manages VMware ESXi hosts and mounts /opt/cloud from the node
+  esxiagent:
+    disable: false
+  # hostdeployer deploys KVM hosts and mounts several host paths
+  hostdeployer:
+    disable: false
   itsm:
     service:
       nodePort: 30595
