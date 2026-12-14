@@ -92,6 +92,30 @@ $ helm install --name-template default --namespace onecloud --debug  . -f values
 $ helm install --name-template default --namespace onecloud . -f values-prod.yaml  --create-namespace
 ```
 
+### 关闭有状态组件
+
+如果 k8s 集群不允许使用 PVC 或者 hostPath（例如只部署 CMP 多云管理版本），可以在 values 文件里关闭对应的组件：
+
+```yaml
+cluster:
+  glance:
+    # 镜像服务，CMP 版本一般不需要
+    disable: true
+  influxdb:
+    disable: true
+  victoriaMetrics:
+    # 关闭后需要在集群外部署时序数据库，并在 keystone 里注册 victoria-metrics 服务的 endpoint
+    disable: true
+  esxiagent:
+    # 不纳管 VMware ESXi 时可以关闭，该组件会挂载宿主机的 /opt/cloud
+    disable: true
+  hostdeployer:
+    # 不部署 KVM 宿主机时可以关闭，该组件会挂载多个宿主机目录
+    disable: true
+```
+
+注意：旧版本的 onecloud-operator 即使组件被关闭也会创建对应的 PVC，需要使用包含 "skip the PVC of a disabled component" 修复的 operator 版本。
+
 ## 创建默认管理用户
 
 ### 进入 climc 命令行 pod
