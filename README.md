@@ -32,8 +32,8 @@ ocboot 的运行方式很简单，只需要按自己机器的规划写好 yaml �
 
 #### 快速开始
 
-- [All in One 安装](https://www.cloudpods.org/zh/docs/quickstart/allinone/)：在 CentOS 7 或 Debian 10 等发行版里搭建全功能 Cloudpods 服务，可以快速体验**内置私有云**和**多云管理**的功能。
-- [多节点高可用安装](https://www.cloudpods.org/zh/docs/setup/ha-ce/)：在生产环境中使用高可用的方式部署 Cloudpods 服务，包括**内置私有云**和**多云管理**的功能。
+- [All in One 安装](https://www.cloudpods.org/docs/onpremise/getting-started/quickstart-virt)：在 CentOS 7 或 Debian 10 等发行版里搭建全功能 Cloudpods 服务，可以快速体验**内置私有云**和**多云管理**的功能。
+- [多节点高可用安装](https://www.cloudpods.org/docs/onpremise/getting-started/ha-ce)：在生产环境中使用高可用的方式部署 Cloudpods 服务，包括**内置私有云**和**多云管理**的功能。
 
 
 ### 添加节点
@@ -54,7 +54,7 @@ $ ./ocboot.sh add-node --port 4567 --node-port 2222 $PRIMARY_IP $node_ip
 $ ./ocboot.sh add-node --help
 ```
 
-具体操作可参考文档：[添加节点](https://www.cloudpods.org/zh/docs/setup/host/)。
+具体操作可参考文档：[添加节点](https://www.cloudpods.org/docs/onpremise/getting-started/host)。
 
 ### 添加 lbagent 节点
 
@@ -75,7 +75,7 @@ $ ./ocboot.sh add-lbagent --port 4567 --node-port 2222 $PRIMARY_IP $node_ip
 
 ### 升级节点
 
-升级节点参考文档：[升级服务](https://www.cloudpods.org/zh/docs/setup/upgrade/)。
+升级节点参考文档：[升级服务](https://www.cloudpods.org/docs/onpremise/getting-started/lbagent)。
 
 ### 备份节点
 
