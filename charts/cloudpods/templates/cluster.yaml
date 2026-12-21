@@ -54,23 +54,30 @@ spec:
     service:
       nodePort: {{ int $cluster.devtool.service.nodePort }}
   glance:
+    disable: {{ dig "glance" "disable" false $cluster }}
     service:
       nodePort: {{ int $cluster.glance.service.nodePort }}
     requests:
       storage: {{ $cluster.glance.requests.storage }}
     storageClassName: {{ template "cloudpods.cluster.storageClass" . }}
   influxdb:
+    disable: {{ dig "influxdb" "disable" false $cluster }}
     service:
       nodePort: {{ int $cluster.influxdb.service.nodePort }}
     requests:
       storage: {{ $cluster.influxdb.requests.storage }}
     storageClassName: {{ template "cloudpods.cluster.storageClass" . }}
   victoriaMetrics:
+    disable: {{ dig "victoriaMetrics" "disable" false $cluster }}
     service:
       nodePort: {{ int $cluster.victoriaMetrics.service.nodePort }}
     requests:
       storage: {{ $cluster.victoriaMetrics.requests.storage }}
     storageClassName: {{ template "cloudpods.cluster.storageClass" . }}
+  esxiagent:
+    disable: {{ dig "esxiagent" "disable" false $cluster }}
+  hostdeployer:
+    disable: {{ dig "hostdeployer" "disable" false $cluster }}
   itsm:
     service:
       nodePort: {{ int $cluster.itsm.service.nodePort }}
